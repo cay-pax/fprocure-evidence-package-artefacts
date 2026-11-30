@@ -8,4 +8,8 @@ authors:
   - family-names: Muñoz Albornoz
     given-names: Víctor
     affiliation: "ProofRails"
-version: 1.2.0
+version: 1.3.0
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/cay-pax/fprocure-evidence-package-artefacts"

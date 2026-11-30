@@ -1,4 +1,4 @@
-# Coston2 live run: contracts v2 (27 November 2026)
+# Coston2 live run, second contract version (27 November 2026)
 
 Twenty-two synthetic tenders (scenarios S01 to S19) were run against F-Procure's second contract version on **Coston2, Flare's public test network (chain ID 114)**, with real commit and reveal deadlines. All tenders, vendors and amounts are synthetic; Coston2 tokens have no monetary value.
 
@@ -49,16 +49,20 @@ S13 and S14 have no valid bid, so the tender closes without an award. S15 (commi
 
 - `results/scenario_results.json`: per-scenario outcome, on-chain award checks, escrow state, evidence package hash, anchor transaction and the platform's own verification checks.
 - `results/receipts.json`: status, block and log count for all 261 transactions referenced by a package, an anchor record or the scenario results (including evaluations, awards, escrow and the S19 passkey revocation); every one succeeded.
-- `results/tamper_results.json` and `results/tamper_summary.txt`: the standalone verifier (`../verifier/`, F-Procure commit `a8aac0a`) on each unmodified package and on 15 tampered or mismatched variants of each, verified against Coston2.
+- `results/tamper_results.json` and `results/tamper_summary.txt`: the hardened verifier (`../verifier/`, F-Procure commit `a8aac0a`) on each unmodified package and on 15 tampered or mismatched variants of each, verified against Coston2. Both files are kept as produced and use that version's vocabulary (`passed` for no failed step, `skipped` for steps not run or not applicable); see [Result vocabulary](../README.md#result-vocabulary). Their "rejected" counts include the 8 inapplicable runs.
 
-Standalone verifier on Coston2 (all 13 steps against the public chain):
+Hardened verifier on Coston2 (all 13 steps against the public chain):
 
 | Case | Packages | Result |
 |---|---|---|
-| Unmodified (T0) | 23 | 22 pass. S11 fails step 12 as designed: its losing reveal was deleted from the database, and the chain still records it. S13 has no bids, so step 13 (passkey assertions) is skipped. |
-| Tampered or mismatched (T1 to T15) | 23 × 15 = 345 | All 345 rejected |
+| Unmodified (T0) | 23 | 22 `VERIFIED`, including S13, whose step 13 (passkey assertions) is not applicable because it has no bids. S11 `FAILED` at step 12 as designed: its losing reveal was deleted from the database, and the chain still records it. |
+| Tampered or mismatched (T1 to T15) | 23 × 15 = 345 attempted | 337 applicable, all rejected. The 8 others are not applicable: the four bid cases (T11–T14) have no revealed bid to alter in S13 (no bids) or S14 (no reveals). |
 
-S12 passes although a governance note was deleted before export: the verifier cannot detect a missing off-chain record that was never anchored. For T5 (anchor transaction of another package) the other package is a neighbouring package from the same run; the matrix was run in eight batches on the public RPC with retries after HTTP 429 responses (`scripts/tamper_retry.py`), which does not change any verification step.
+In every applicable case the step the mutation targets failed, except T12, T14 and T15 on S11: there the targeted step (12) already fails unmodified, so the rejection is credited to steps 10 and 11 instead. Per-case counts are in [../reproduction/negative-cases/](../reproduction/negative-cases/). The unmodified packages re-run with the current result model are in [../verifier/rerun/](../verifier/rerun/).
+
+S12 is `VERIFIED` although a governance note was deleted before export: the verifier cannot detect a missing off-chain record that was never anchored. For T5 (anchor transaction of another package) the other package is a neighbouring package from the same run; the matrix was run in eight batches on the public RPC with retries after HTTP 429 responses (`scripts/tamper_retry.py`), which does not change any verification step.
+
+On the public RPC, step 12 reads logs 30 blocks per call, so a full on-chain verification takes minutes per package.
 
 ## Tenders not in the results
 
@@ -81,4 +85,4 @@ python verify_tep.py ../coston2-live/packages/S03.zip --rpc https://coston2-api.
 
 ## Scripts
 
-`scripts/run.ts` (Deno) is the driver as run (`MODE=live`), `scripts/pk.ts` the software passkey used by the test vendors, and `scripts/tamper_matrix.py` the negative-case builder. They keep the evaluation machine's absolute paths, need an F-Procure checkout (proprietary, not included) and a local Supabase stack, and read every key from the environment. The password in `run.ts` is a local-only test value.
+`scripts/run.ts` (Deno) is the driver as run (`MODE=live`), `scripts/pk.ts` the software passkey used by the test vendors (P-256 test credentials generated in software, with no authenticator or human user), `scripts/tamper_matrix.py` the negative-case builder and `scripts/tamper_retry.py` the HTTP-429 retry runner. They keep the evaluation machine's absolute paths, need an F-Procure checkout (proprietary, not included) and a local Supabase stack, and read every key from the environment. The password in `run.ts` is a local-only test value.

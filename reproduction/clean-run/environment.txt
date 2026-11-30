@@ -1,0 +1,5 @@
+git: v1.2.0 1b2bca191446c9a32af1fc7eade49ef8ff290eb0
+Linux devin-box 6.8.0-1060-aws #63~22.04.1-Ubuntu SMP Tue Jun 30 02:32:53 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.12.16
+9b93579defdaf5a5e0b5f5454bcc6c39708baaf4b0c48ef3a0b225a28978b257  /home/ubuntu/repos/artefacts-v120/coston2-live/packages/S03.zip
+offline exit 2

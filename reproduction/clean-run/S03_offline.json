@@ -1,0 +1,90 @@
+{
+  "package_digest": "0x9b93579defdaf5a5e0b5f5454bcc6c39708baaf4b0c48ef3a0b225a28978b257",
+  "result": "incomplete",
+  "not_run": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "check": "package_digest",
+      "status": "passed",
+      "detail": "0x9b93579defdaf5a5e0b5f5454bcc6c39708baaf4b0c48ef3a0b225a28978b257"
+    },
+    {
+      "step": 2,
+      "check": "archive_readable",
+      "status": "passed",
+      "detail": "13 entries, 17286 bytes uncompressed"
+    },
+    {
+      "step": 3,
+      "check": "manifest_valid",
+      "status": "passed",
+      "detail": "schema 1.1.0, 12 files listed"
+    },
+    {
+      "step": 4,
+      "check": "required_files_listed",
+      "status": "passed",
+      "detail": "all 12 required files listed"
+    },
+    {
+      "step": 5,
+      "check": "listed_files_present",
+      "status": "passed",
+      "detail": "all 12 present"
+    },
+    {
+      "step": 6,
+      "check": "file_hashes_match",
+      "status": "passed",
+      "detail": "all match"
+    },
+    {
+      "step": 7,
+      "check": "no_unlisted_files",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "step": 8,
+      "check": "identity_consistent",
+      "status": "passed",
+      "detail": "tender c8a265ff-dedb-422a-991b-143d1b6a06d1 v1 on coston2 (114)"
+    },
+    {
+      "step": 9,
+      "check": "anchor_tx_valid",
+      "status": "not_run",
+      "detail": "no anchor reference supplied"
+    },
+    {
+      "step": 10,
+      "check": "anchor_event_matches",
+      "status": "not_run",
+      "detail": "no anchor reference supplied"
+    },
+    {
+      "step": 11,
+      "check": "anchor_state_current",
+      "status": "not_run",
+      "detail": "no anchor reference supplied"
+    },
+    {
+      "step": 12,
+      "check": "onchain_lifecycle_matches",
+      "status": "not_run",
+      "detail": "no RPC supplied"
+    },
+    {
+      "step": 13,
+      "check": "passkey_assertions_valid",
+      "status": "passed",
+      "detail": "3 passkey assertions verify (domain contract from chain_context.json)"
+    }
+  ]
+}

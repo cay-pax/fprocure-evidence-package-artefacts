@@ -1,6 +1,6 @@
 # Coston2 references (Flare public test network, chain ID 114)
 
-## Baseline run, first contract version (July 2026)
+## July baseline, first contract version (July 2026)
 
 | Item | Reference |
 |---|---|
@@ -20,9 +20,9 @@
 | Anchored package digest | 0x294ec9f28a1f974dea5f0609c0b3c598f9d2d206d0d569576bdac6633fc4ba41 |
 | Submitting account | 0xa0a31cff6aa76d110675fd81d8d571d7a9c9f597 |
 
-Every transaction was re-checked read-only on 22 November 2026 (status 1). The exported archive of this package is not included here.
+Every transaction was re-checked read-only on 22 November 2026 (status 1). The exported archive was held in a local development stack and was not preserved, so only the on-chain anchor and the digest recorded in the run's test report are available; steps 1–8 cannot be run on it.
 
-## Research deployment, second contract version
+## Coston2 live run deployment, second contract version
 
 | Item | Reference |
 |---|---|
@@ -33,9 +33,9 @@ Every transaction was re-checked read-only on 22 November 2026 (status 1). The e
 | Owner (dedicated test account) | 0x33d87b3ac5460bd9dad7ef888da21e01d0315c4e |
 | Deployment blocks | 38,218,958–38,218,962 |
 
-The live evaluation on this deployment (27 November 2026) is in [../coston2-live/](../coston2-live/). It replaces an earlier research deployment of the same version that was never evaluated.
+The Coston2 live run on this deployment (27 November 2026) is in [../coston2-live/](../coston2-live/). An earlier deployment of the same version was never evaluated and is not referenced.
 
-## Package-to-anchor experiment, tender-bound anchor (ProofRails, 23 November 2026)
+## ProofRails anchor test, tender-bound anchor (23 November 2026)
 
 | Item | Reference |
 |---|---|
@@ -48,7 +48,7 @@ The live evaluation on this deployment (27 November 2026) is in [../coston2-live
 | Rewritten copy digest (`altered.zip`, not anchored) | 0x7eceaf451842c1c653eee50d12a0e0daf947869d6e4679a4b75f04fea60d70e6 |
 | Submitting and owner account (single-use test account) | 0xaE229CE18e0fa28a5378675fE216F4Df7b4cfB69 |
 
-The files are in [package-to-anchor-2026-11-23/](package-to-anchor-2026-11-23/). The package is minimal and synthetic: it was assembled for the experiment, not exported by F-Procure, and has no bids or lifecycle events. `report.json` and `proofrails_verifier_report.json` are ProofRails' deployment report and its JavaScript verifier's output. `verify_tep_*.json` are the outputs of `verifier/verify_tep.py`. The package passes steps 1–11, and the rewritten copy fails steps 10 and 11. Steps 12 and 13 are skipped. To re-run:
+The files are in [package-to-anchor-2026-11-23/](package-to-anchor-2026-11-23/). The package is minimal and synthetic: it was assembled for the test, not exported by F-Procure, and has no bids or lifecycle events. `report.json` and `proofrails_verifier_report.json` are ProofRails' deployment report and its JavaScript verifier's output. `verify_tep_*.json` are the outputs of `verifier/verify_tep.py` at the time (before the current result model, so they say `passed` and `skipped`). The package passes steps 1–11, and the rewritten copy fails steps 10 and 11. Steps 12 and 13 did not run: no procurement contract was supplied and there are no bids. The current verifier therefore reports the package as `INCOMPLETE` (step 12 `not_run`, step 13 `not_applicable`) and the rewritten copy as `FAILED`. To re-run:
 
 ```
 python3 verifier/verify_tep.py coston2/package-to-anchor-2026-11-23/tep.zip \
