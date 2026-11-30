@@ -1,0 +1,14 @@
+{
+ "unmodified": {
+  "step12": "passed",
+  "detail": "tender 4: 3 commits (3 with passkey IDs matching the package), 3 reveals, 1 award, blocks 38337795-38338208"
+ },
+ "N1 signature removed from one bid": {
+  "step12": "failed",
+  "detail": "on-chain commitment 0xc9454d3baa\u2026 by vendor 5e9be2d62b834e9ebeaa94761657c392 was accepted under passkey 0xeb40c4cf5a\u2026, but bids.json carries no verifiable signature for it"
+ },
+ "N2 signatures swapped between two vendors": {
+  "step12": "failed",
+  "detail": "vendor 5e9be2d62b834e9ebeaa94761657c392's commitment is signed with passkey 0x722b7283a4\u2026, but the contract accepted it under 0xeb40c4cf5a\u2026; vendor 550ae8f3055f4690b77eaddf8df2f712's commitment is signed with passkey 0xeb40c4cf5a\u2026, but the contract accepted it under 0x722b7283a4\u2026"
+ }
+}

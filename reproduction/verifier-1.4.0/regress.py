@@ -1,7 +1,7 @@
 """Re-runs the round-2 and Coston2 packages with the current verifier and
 compares every step status with the v1.2.0 re-run in verifier/rerun/.
 offline: all 37 packages, no ledger. online: the 23 Coston2 packages against
-public Coston2. negative: two signature cases on Coston2 S03 (step 12 keyId)."""
+public Coston2."""
 import sys, json, glob, os, time, io, zipfile, hashlib, pathlib
 R = str(pathlib.Path(__file__).resolve().parents[2]); sys.path.insert(0, R + "/verifier")
 import verify_tep as v
@@ -28,16 +28,7 @@ def rebuild(zb, edit):
     return buf.getvalue()
 
 mode = sys.argv[1]; out = {}
-if mode == "negative":
-    zp = f"{R}/coston2-live/packages/S03.zip"; zb = open(zp, "rb").read(); m = json.load(open(zp[:-4] + ".anchor.json"))
-    def unsign(b): del b[0]["commit_signature"]
-    def swap(b): b[0]["commit_signature"], b[1]["commit_signature"] = b[1]["commit_signature"], b[0]["commit_signature"]
-    for name, edit in [("N1 signature removed from one bid, manifest rewritten", unsign),
-                       ("N2 signatures swapped between two vendors, manifest rewritten", swap)]:
-        res = run(rebuild(zb, edit), m)
-        out[name] = {"result": v.overall(res), "steps": {r["step"]: r["status"] for r in res}, "failed_detail": {r["step"]: r["detail"] for r in res if r["status"] == "failed"}}
-        print(name, out[name]["result"], {s: st for s, st in out[name]["steps"].items() if st != "passed"}, flush=True)
-else:
+if True:
     prev = json.load(open(f"{R}/verifier/rerun/rerun_{mode}.json"))
     for d in (["round2", "coston2-live"] if mode == "offline" else ["coston2-live"]):
         for z in sorted(glob.glob(f"{R}/{d}/packages/*.zip")):

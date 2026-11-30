@@ -14,9 +14,9 @@ Step 8 now also notes when `--tender`, `--version` or `--chain-id` was not suppl
 
 - `offline.json`: all 37 round-2 and Coston2 packages, no ledger: the same step statuses and overall results as `verifier/rerun/rerun_offline.json` (37 of 37).
 - `online.json`: the 23 Coston2 packages against public Coston2, with the expected tender, version and chain supplied: the same step statuses and overall results as `verifier/rerun/rerun_online.json` (23 of 23). Every on-chain commitment's `keyId` matches its signing key.
-- `negative.json`: two signature cases on Coston2 S03, each with the manifest rewritten to match (see below).
+- `negative_step12.json`: step 12 on Coston2 S03 against the public ledger, bounded by the anchor block. The unmodified package passes. With one signature removed, or signatures swapped between two vendors, step 12 fails because the signing key no longer matches the `keyId` the contract recorded (`negative_step12.py`).
 - `python -m unittest test_verify_tep` in `verifier/`: 53 tests (41 earlier, two of them rewritten for the new step-13 rule, and 12 new for these changes).
 
 The local round-2 packages cannot be re-run online because their local chain no longer exists.
 
-Run: `python3 regress.py offline`, `python3 regress.py online` (minutes per package on the public endpoint) or `python3 regress.py negative`.
+Run: `python3 regress.py offline`, `python3 regress.py online` (minutes per package on the public endpoint) and `python3 negative_step12.py`.
