@@ -1,39 +1,187 @@
 {
- "round2/S01.zip": false,
- "round2/S02.zip": false,
- "round2/S02_v2_changed.zip": false,
- "round2/S03.zip": false,
- "round2/S04.zip": false,
- "round2/S05.zip": false,
- "round2/S06.zip": false,
- "round2/S07.zip": false,
- "round2/S08.zip": false,
- "round2/S09.zip": false,
- "round2/S10_v1.zip": false,
- "round2/S10_v2.zip": false,
- "round2/S11.zip": false,
- "round2/S12.zip": false,
- "coston2-live/S01.zip": false,
- "coston2-live/S02.zip": false,
- "coston2-live/S03.zip": false,
- "coston2-live/S04.zip": false,
- "coston2-live/S05.zip": false,
- "coston2-live/S06.zip": false,
- "coston2-live/S07.zip": false,
- "coston2-live/S08.zip": false,
- "coston2-live/S09.zip": false,
- "coston2-live/S10_v1.zip": false,
- "coston2-live/S10_v2.zip": false,
- "coston2-live/S11.zip": false,
- "coston2-live/S12.zip": false,
- "coston2-live/S13.zip": false,
- "coston2-live/S14.zip": false,
- "coston2-live/S15.zip": false,
- "coston2-live/S16.zip": false,
- "coston2-live/S17a.zip": false,
- "coston2-live/S17b.zip": false,
- "coston2-live/S17c.zip": false,
- "coston2-live/S18a.zip": false,
- "coston2-live/S18b.zip": false,
- "coston2-live/S19.zip": false
+ "round2/S01.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S02.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S02_v2_changed.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S03.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S04.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S05.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S06.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S07.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S08.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S09.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S10_v1.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S10_v2.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S11.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "round2/S12.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S01.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S02.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S03.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S04.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S05.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S06.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S07.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S08.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S09.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S10_v1.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S10_v2.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S11.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S12.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S13.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S14.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S15.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S16.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S17a.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S17b.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S17c.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S18a.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S18b.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ },
+ "coston2-live/S19.zip": {
+  "compressed_data_identical": true,
+  "archive_identical_default_headers": false,
+  "archive_identical_jszip_headers": true
+ }
 }
