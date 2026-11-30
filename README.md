@@ -20,7 +20,7 @@ All tenders, vendors and amounts are synthetic. Rounds 1 and 2 were anchored on 
 ```bash
 cd verifier
 pip install -r requirements.txt
-python -m unittest test_verify_tep          # 40 offline tests
+python -m unittest test_verify_tep          # 41 offline tests
 python verify_tep.py ../round2/packages/S03.zip
 ```
 

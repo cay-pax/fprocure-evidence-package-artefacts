@@ -272,6 +272,12 @@ class VerifierTest(unittest.TestCase):
         self.assertEqual(v.overall(ok), "incomplete")
         self.assertEqual(v.overall(ok[:-1] + [row(12, "failed"), row(13, "not_run")]), "failed")
 
+    def test_unreadable_archive_lists_unreached_steps_as_not_run(self):
+        res = v.verify(b"not a zip")[1]
+        self.assertEqual(v.overall(res), "failed")
+        self.assertEqual(v.not_run_steps(res), [s for s in range(1, 14) if s not in {r["step"] for r in res}])
+        self.assertIn(13, v.not_run_steps(res))
+
     def test_cli_offline_exit_code_is_2(self):
         import os, subprocess, sys, tempfile
         with tempfile.NamedTemporaryFile(suffix=".zip", delete=False) as f:

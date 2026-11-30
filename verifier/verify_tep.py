@@ -260,6 +260,12 @@ def overall(res):
     return "verified"
 
 
+def not_run_steps(res):
+    """Steps reported as not_run, plus steps the run never reached."""
+    ran = {r["step"] for r in res if r["status"] != "not_run"}
+    return [i for i in range(1, 14) if i not in ran]
+
+
 def verify(zip_bytes, rpc_url=None, chain_id=None, contract=None, tx=None, tender=None, version=None, procure=None, log_span=30, from_block=None):
     res = []
     def rec(step, name, ok, detail=""):
@@ -438,12 +444,12 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if os.path.getsize(a.zip) > MAX_ARCHIVE:
         why = f"archive is larger than {MAX_ARCHIVE} bytes; not read"
-        if a.json: print(json.dumps({"package_digest": None, "result": "failed", "steps": [{"step": 1, "check": "package_digest", "status": "failed", "detail": why}]}, indent=2))
+        if a.json: print(json.dumps({"package_digest": None, "result": "failed", "not_run": list(range(2, 14)), "steps": [{"step": 1, "check": "package_digest", "status": "failed", "detail": why}]}, indent=2))
         else: print(f"RESULT: FAILED ({why})")
         sys.exit(1)
     digest, res = verify(open(a.zip, "rb").read(), a.rpc, a.chain_id, a.contract, a.tx, a.tender, a.version, a.procure_contract, a.log_span, a.from_block)
     result = overall(res)
-    not_run = [r["step"] for r in res if r["status"] == "not_run"]
+    not_run = not_run_steps(res)
     if a.json: print(json.dumps({"package_digest": digest, "result": result, "not_run": not_run, "steps": res}, indent=2))
     else:
         for r in res: print(f"{r['step']:>2} {r['status']:<14} {r['check']:<26} {r['detail']}")
