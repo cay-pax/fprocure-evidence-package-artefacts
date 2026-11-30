@@ -1,0 +1,521 @@
+{
+ "round1": {
+  "totals": {
+   "attempted": 88,
+   "applicable": 88,
+   "not_applicable": 0,
+   "rejected": 88,
+   "intended_step": 88,
+   "baseline_confounded": 0,
+   "unexplained": 0
+  },
+  "cases": [
+   {
+    "case": "T1 one file altered (bids.json, 1 byte)",
+    "attempted": 11,
+    "applicable": 11,
+    "not_applicable": 0,
+    "rejected": 11,
+    "intended_step": 11,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T2 listed file removed (events.json)",
+    "attempted": 11,
+    "applicable": 11,
+    "not_applicable": 0,
+    "rejected": 11,
+    "intended_step": 11,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T3 unlisted file added",
+    "attempted": 11,
+    "applicable": 11,
+    "not_applicable": 0,
+    "rejected": 11,
+    "intended_step": 11,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T4 file altered and manifest rewritten to match",
+    "attempted": 11,
+    "applicable": 11,
+    "not_applicable": 0,
+    "rejected": 11,
+    "intended_step": 11,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T5 anchor tx of another package",
+    "attempted": 11,
+    "applicable": 11,
+    "not_applicable": 0,
+    "rejected": 11,
+    "intended_step": 11,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T6 wrong anchor contract",
+    "attempted": 11,
+    "applicable": 11,
+    "not_applicable": 0,
+    "rejected": 11,
+    "intended_step": 11,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T7 wrong chain expected (Coston2, 114)",
+    "attempted": 11,
+    "applicable": 11,
+    "not_applicable": 0,
+    "rejected": 11,
+    "intended_step": 11,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T8 non-existent anchor tx",
+    "attempted": 11,
+    "applicable": 11,
+    "not_applicable": 0,
+    "rejected": 11,
+    "intended_step": 11,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   }
+  ]
+ },
+ "round2": {
+  "totals": {
+   "attempted": 210,
+   "applicable": 210,
+   "not_applicable": 0,
+   "rejected": 210,
+   "intended_step": 207,
+   "baseline_confounded": 3,
+   "unexplained": 0
+  },
+  "cases": [
+   {
+    "case": "T1 one file altered (bids.json, 1 byte)",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T2 listed file removed (events.json)",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T3 unlisted file added",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T4 file altered and manifest rewritten to match",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T5 anchor tx of another package",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T6 wrong anchor contract",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T7 wrong chain expected (Coston2, 114)",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T8 non-existent anchor tx",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T9 required file removed from archive and manifest",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T10 unknown schema version in manifest",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T11 bid commitment altered, manifest rewritten",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T12 revealed amount altered, manifest rewritten",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 13,
+    "baseline_confounded": 1,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": [
+     "S11"
+    ]
+   },
+   {
+    "case": "T13 passkey signature forged, manifest rewritten",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 14,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T14 reveal removed from bids.json, manifest rewritten",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 13,
+    "baseline_confounded": 1,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": [
+     "S11"
+    ]
+   },
+   {
+    "case": "T15 tender creation tx removed, manifest rewritten",
+    "attempted": 14,
+    "applicable": 14,
+    "not_applicable": 0,
+    "rejected": 14,
+    "intended_step": 13,
+    "baseline_confounded": 1,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": [
+     "S11"
+    ]
+   }
+  ]
+ },
+ "coston2-live": {
+  "totals": {
+   "attempted": 345,
+   "applicable": 337,
+   "not_applicable": 8,
+   "rejected": 337,
+   "intended_step": 334,
+   "baseline_confounded": 3,
+   "unexplained": 0
+  },
+  "cases": [
+   {
+    "case": "T1 one file altered (bids.json, 1 byte)",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T2 listed file removed (events.json)",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T3 unlisted file added",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T4 file altered and manifest rewritten to match",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T5 anchor tx of another package",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T6 wrong anchor contract",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T7 wrong chain expected",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T8 non-existent anchor tx",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T9 required file removed from archive and manifest",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T10 unknown schema version in manifest",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 23,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": []
+   },
+   {
+    "case": "T11 bid commitment altered, manifest rewritten",
+    "attempted": 23,
+    "applicable": 21,
+    "not_applicable": 2,
+    "rejected": 21,
+    "intended_step": 21,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [
+     "S13",
+     "S14"
+    ],
+    "confounded_packages": []
+   },
+   {
+    "case": "T12 revealed amount altered, manifest rewritten",
+    "attempted": 23,
+    "applicable": 21,
+    "not_applicable": 2,
+    "rejected": 21,
+    "intended_step": 20,
+    "baseline_confounded": 1,
+    "unexplained": 0,
+    "not_applicable_packages": [
+     "S13",
+     "S14"
+    ],
+    "confounded_packages": [
+     "S11"
+    ]
+   },
+   {
+    "case": "T13 passkey signature forged, manifest rewritten",
+    "attempted": 23,
+    "applicable": 21,
+    "not_applicable": 2,
+    "rejected": 21,
+    "intended_step": 21,
+    "baseline_confounded": 0,
+    "unexplained": 0,
+    "not_applicable_packages": [
+     "S13",
+     "S14"
+    ],
+    "confounded_packages": []
+   },
+   {
+    "case": "T14 reveal removed from bids.json, manifest rewritten",
+    "attempted": 23,
+    "applicable": 21,
+    "not_applicable": 2,
+    "rejected": 21,
+    "intended_step": 20,
+    "baseline_confounded": 1,
+    "unexplained": 0,
+    "not_applicable_packages": [
+     "S13",
+     "S14"
+    ],
+    "confounded_packages": [
+     "S11"
+    ]
+   },
+   {
+    "case": "T15 tender creation tx removed, manifest rewritten",
+    "attempted": 23,
+    "applicable": 23,
+    "not_applicable": 0,
+    "rejected": 23,
+    "intended_step": 22,
+    "baseline_confounded": 1,
+    "unexplained": 0,
+    "not_applicable_packages": [],
+    "confounded_packages": [
+     "S11"
+    ]
+   }
+  ]
+ }
+}

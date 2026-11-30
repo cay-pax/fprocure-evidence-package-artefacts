@@ -24,6 +24,7 @@ A package is a ZIP archive of flat entries: twelve JSON artefacts and `manifest.
 - **Sorting:** record arrays are sorted by `created_at`, then `id`; manifest and archive entries are sorted by name.
 - **Digests:** each file's SHA-256 is in the manifest (`0x`-prefixed hex). The **package digest** is the SHA-256 of the complete ZIP bytes and is the anchored value.
 - **Archive:** every ZIP entry has the fixed timestamp 2024-01-01 00:00.
+- **Compressor:** F-Procure builds the archive with JSZip 3.10.1 (DEFLATE level 9). The anchored digest covers the compressed bytes, so a byte-identical rebuild needs the same DEFLATE implementation; other libraries with the same settings produce different, equally valid archives (see `reproduction/zip-rebuild/`). Verification does not depend on this: it checks the archive as received.
 - **Timestamps:** no generation or export time is hashed.
 - **Versioning:** regeneration with every file digest equal to the latest package returns that package unchanged; otherwise the package receives the next `package_version`.
 - **Required files:** 1.1.0 requires all twelve artefacts. 1.0.0 lacks `chain_context.json`, hashes `manifest.generated_at` and `audit_export.exported_at` (so regeneration changes the digest), and early 1.0.0 packages lack `passkeys.json`.

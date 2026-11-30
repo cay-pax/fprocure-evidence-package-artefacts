@@ -1,0 +1,14 @@
+{
+  "name": "zip-rebuild",
+  "version": "1.0.0",
+  "main": "rebuild.js",
+  "scripts": {
+    "rebuild": "node rebuild.js"
+  },
+  "license": "MIT",
+  "description": "Rebuild each evidence package from its own entries with JSZip",
+  "dependencies": {
+    "jszip": "3.10.1"
+  },
+  "private": true
+}

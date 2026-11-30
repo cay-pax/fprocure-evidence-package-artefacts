@@ -1,0 +1,15 @@
+ 1 passed         package_digest             0x9b93579defdaf5a5e0b5f5454bcc6c39708baaf4b0c48ef3a0b225a28978b257
+ 2 passed         archive_readable           13 entries, 17286 bytes uncompressed
+ 3 passed         manifest_valid             schema 1.1.0, 12 files listed
+ 4 passed         required_files_listed      all 12 required files listed
+ 5 passed         listed_files_present       all 12 present
+ 6 passed         file_hashes_match          all match
+ 7 passed         no_unlisted_files          none
+ 8 passed         identity_consistent        tender c8a265ff-dedb-422a-991b-143d1b6a06d1 v1 on coston2 (114)
+ 9 passed         anchor_tx_valid            chain 114, block 38338208, status 1
+10 passed         anchor_event_matches       v2 event binds this digest, tender and version
+11 passed         anchor_state_current       contract maps v1 to this digest; latest version v1
+12 passed         onchain_lifecycle_matches  tender 4: 3 commits, 3 reveals, 1 award, blocks 38337795-38338208
+13 passed         passkey_assertions_valid   3 passkey assertions verify
+RESULT: VERIFIED
+exit 0
