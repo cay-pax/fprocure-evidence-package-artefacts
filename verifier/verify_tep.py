@@ -26,8 +26,16 @@ Steps:
      passkey in passkeys.json (WebAuthn type, challenge = commit digest,
      user present and verified flags, low-s P-256 signature)
 
-Steps 1 to 8 and 13 need no network. Steps 9 to 12 are skipped when the
-RPC, contract or anchor transaction they need is not supplied.
+Steps 1 to 8 and 13 need no network. Steps 9 to 12 are reported as not_run
+when the RPC, contract or anchor transaction they need is not supplied.
+
+Each step is passed, failed, not_applicable (the check has nothing to examine,
+e.g. no passkey-signed bids, or step 11 for an event-only anchor) or not_run
+(inputs missing or a prerequisite failed). The overall result is
+  verified    every step passed or was not applicable    exit 0
+  failed      at least one step failed                    exit 1
+  incomplete  nothing failed, but at least one step did not run   exit 2
+Only "verified" is a full independent verification.
 """
 import argparse, base64, hashlib, io, json, os, sys, urllib.request, zipfile
 from Crypto.Hash import keccak
@@ -236,14 +244,26 @@ def passkey_check(bids, passkeys, chain_id, procure, tid):
             why = f"malformed bid, signature or passkey ({type(e).__name__}: {e})"
         if why: probs.append(f"bid {bid}: {why}")
     note = f"; {unsigned} unsigned commitments" if unsigned else ""
-    if not signed and not probs: return None, "no passkey-signed bids" + note
+    if not signed and not probs: return NA, "no passkey-signed bids" + note
     return (not probs), ("; ".join(probs) or f"{signed} passkey assertions verify") + note
+
+
+NA = "not_applicable"
+STATUS = {True: "passed", False: "failed", None: "not_run", NA: "not_applicable"}
+EXIT = {"verified": 0, "failed": 1, "incomplete": 2}
+
+
+def overall(res):
+    """verified only if no step failed and every step ran."""
+    if any(r["status"] == "failed" for r in res): return "failed"
+    if any(r["status"] == "not_run" for r in res) or len({r["step"] for r in res}) < 13: return "incomplete"
+    return "verified"
 
 
 def verify(zip_bytes, rpc_url=None, chain_id=None, contract=None, tx=None, tender=None, version=None, procure=None, log_span=30, from_block=None):
     res = []
     def rec(step, name, ok, detail=""):
-        res.append({"step": step, "check": name, "status": "passed" if ok is True else ("skipped" if ok is None else "failed"), "detail": detail})
+        res.append({"step": step, "check": name, "status": STATUS[ok], "detail": detail})
         return ok
     digest = "0x" + hashlib.sha256(zip_bytes).hexdigest()
     rec(1, "package_digest", True, digest)
@@ -381,7 +401,7 @@ def anchor_steps(rec, rpc_url, chain_id, contract, tx, digest, m):
         if (rcpt.get("to") or "").lower() != contract: probs.append("transaction not sent to anchor contract")
     blk = int(rcpt["blockNumber"], 16) if rcpt else None
     if not rec(9, "anchor_tx_valid", not probs, "; ".join(probs) or f"chain {cid}, block {blk}, status 1"):
-        rec(10, "anchor_event_matches", False, "no valid anchor transaction"); rec(11, "anchor_state_current", None, "skipped"); return None
+        rec(10, "anchor_event_matches", False, "no valid anchor transaction"); rec(11, "anchor_state_current", None, "no valid anchor transaction"); return None
     tref = k256(m.get("tender_id", "").encode())
     ver = int(m.get("package_version", 0))
     found, kind = False, None
@@ -396,7 +416,7 @@ def anchor_steps(rec, rpc_url, chain_id, contract, tx, digest, m):
             if tp[1] == digest: found = True
     rec(10, "anchor_event_matches", found, (f"{kind} event binds this digest" + (", tender and version" if kind == "v2" else "")) if found else f"no {kind or 'EvidenceAnchored'} event for this digest/tender/version")
     if kind != "v2":
-        rec(11, "anchor_state_current", None, "v1 anchor keeps no state"); return blk if found else None
+        rec(11, "anchor_state_current", NA if found else None, "v1 anchor keeps no state" if found else "no matching anchor event"); return blk if found else None
     data = SEL_ANCHORS + tref[2:] + ver.to_bytes(32, "big").hex()
     stored = rpc(rpc_url, "eth_call", [{"to": contract, "data": data}, "latest"]).lower()
     latest = int(rpc(rpc_url, "eth_call", [{"to": contract, "data": SEL_LATEST + tref[2:]}, "latest"]), 16)
@@ -422,9 +442,10 @@ if __name__ == "__main__":
         else: print(f"RESULT: FAILED ({why})")
         sys.exit(1)
     digest, res = verify(open(a.zip, "rb").read(), a.rpc, a.chain_id, a.contract, a.tx, a.tender, a.version, a.procure_contract, a.log_span, a.from_block)
-    failed = [r for r in res if r["status"] == "failed"]
-    if a.json: print(json.dumps({"package_digest": digest, "result": "failed" if failed else "passed", "steps": res}, indent=2))
+    result = overall(res)
+    not_run = [r["step"] for r in res if r["status"] == "not_run"]
+    if a.json: print(json.dumps({"package_digest": digest, "result": result, "not_run": not_run, "steps": res}, indent=2))
     else:
-        for r in res: print(f"{r['step']:>2} {r['status']:<7} {r['check']:<26} {r['detail']}")
-        print("RESULT:", "FAILED" if failed else "PASSED")
-    sys.exit(1 if failed else 0)
+        for r in res: print(f"{r['step']:>2} {r['status']:<14} {r['check']:<26} {r['detail']}")
+        print("RESULT:", result.upper() + (f" (steps not run: {', '.join(map(str, not_run))})" if not_run else ""))
+    sys.exit(EXIT[result])
