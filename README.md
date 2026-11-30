@@ -44,7 +44,7 @@ Section numbers refer to the submitted manuscript.
 ```bash
 cd verifier
 pip install -r requirements.txt
-python -m unittest test_verify_tep          # 41 offline tests
+python -m unittest test_verify_tep          # 50 offline tests
 python verify_tep.py ../round2/packages/S03.zip
 ```
 
@@ -61,7 +61,7 @@ Take both contract addresses from the operator's deployment record, not from the
 
 ## Result vocabulary
 
-The hardened verifier reports each step as `passed`, `failed`, `not_applicable` (for example step 13 when no bid is passkey-signed) or `not_run` (inputs missing or a prerequisite failed). The overall result is:
+The hardened verifier reports each step as `passed`, `failed`, `not_applicable` (for example step 13 for a tender without bids) or `not_run` (inputs missing, a prerequisite failed or the JSON-RPC endpoint did not answer). The overall result is:
 
 | Result | Exit | Meaning |
 |---|---|---|
@@ -69,7 +69,7 @@ The hardened verifier reports each step as `passed`, `failed`, `not_applicable` 
 | `FAILED` | 1 | At least one step failed |
 | `INCOMPLETE` | 2 | Nothing failed, but at least one step did not run (for example an offline run) |
 
-**Reading the raw results.** The files in `round*/results/` and `coston2-live/results/` are kept exactly as produced by the verifier versions that ran them. They use the earlier vocabulary: `"result": "passed"` for a run in which no step failed, and `skipped` for a step that did not run or did not apply. Releases up to v1.1.0 reported such runs as an overall pass; read a raw `passed` with skipped steps as `INCOMPLETE`, or as `VERIFIED` only if the skipped step was step 13 on a package with no passkey-signed bids. [verifier/rerun/](verifier/rerun/) holds the same packages re-run with the current result model; no step outcome changed.
+**Reading the raw results.** The files in `round*/results/` and `coston2-live/results/` are kept exactly as produced by the verifier versions that ran them. They use the earlier vocabulary: `"result": "passed"` for a run in which no step failed, and `skipped` for a step that did not run or did not apply. Releases up to v1.1.0 reported such runs as an overall pass; read a raw `passed` with skipped steps as `INCOMPLETE`, or as `VERIFIED` only if the skipped step was step 13 on a package with no passkey-signed bids. [verifier/rerun/](verifier/rerun/) holds the same packages re-run with the v1.2.0 result model, and [reproduction/verifier-1.4.0/](reproduction/verifier-1.4.0/) the re-run with the v1.4.0 verifier; no step outcome changed in either.
 
 **Negative-case counts.** In the raw matrices a "rejected" count includes every run. The paper counts only applicable cases: in the Coston2 live run the four bid cases (T11–T14) have nothing to alter in S13 (no bids) and S14 (no reveals), so 337 of 345 runs are applicable, and all 337 were rejected. In three cases per round, S11's intended step (12) already fails unmodified, so those rejections are not credited to the mutation. [reproduction/negative-cases/](reproduction/negative-cases/) derives these counts from the raw files.
 

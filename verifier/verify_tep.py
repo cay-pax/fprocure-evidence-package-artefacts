@@ -21,13 +21,16 @@ Steps:
      reports whether a later version supersedes it (v2 contract only)
  12  on-chain lifecycle: the procurement contract's commit, reveal and award
      events for this tender all appear in bids.json/events.json with the same
-     vendor, commitment, amount and transaction
+     vendor, commitment, amount and transaction, and each commitment's
+     signature uses the passkey ID the contract recorded for it
  13  passkey assertions: each bid's commit signature verifies against its
      passkey in passkeys.json (WebAuthn type, challenge = commit digest,
      user present and verified flags, low-s P-256 signature)
 
 Steps 1 to 8 and 13 need no network. Steps 9 to 12 are reported as not_run
-when the RPC, contract or anchor transaction they need is not supplied.
+when the RPC, contract or anchor transaction they need is not supplied, or
+when the endpoint cannot answer (unreachable, timeout, rate limit): an RPC
+failure is not evidence about the package.
 
 Each step is passed, failed, not_applicable (the check has nothing to examine,
 e.g. no passkey-signed bids, or step 11 for an event-only anchor) or not_run
@@ -37,7 +40,7 @@ e.g. no passkey-signed bids, or step 11 for an event-only anchor) or not_run
   incomplete  nothing failed, but at least one step did not run   exit 2
 Only "verified" is a full independent verification.
 """
-import argparse, base64, hashlib, io, json, os, sys, urllib.request, zipfile
+import argparse, base64, hashlib, io, json, os, sys, urllib.error, urllib.request, zipfile
 from Crypto.Hash import keccak
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
@@ -76,11 +79,20 @@ COMMIT_TYPEHASH = k256(b"FProcureCommit(uint256 chainId,address verifyingContrac
 P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 
 
+class RPCUnavailable(Exception):
+    """The endpoint could not answer (unreachable, timeout, HTTP error, rate
+    limit or JSON-RPC error). This is not evidence about the package."""
+
+
 def rpc(url, method, params):
     req = urllib.request.Request(url, json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        out = json.loads(r.read())
-    if "error" in out: raise RuntimeError(out["error"])
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            out = json.loads(r.read())
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        raise RPCUnavailable(f"{method}: {e}") from e
+    if not isinstance(out, dict) or "result" not in out:
+        raise RPCUnavailable(f"{method}: {out.get('error') if isinstance(out, dict) else out}")
     return out["result"]
 
 
@@ -141,7 +153,18 @@ def get_logs(url, contract, topics, start, end, span):
     return logs
 
 
-def lifecycle_check(url, procure, t, bids, events, span, from_block=None, end_block=None):
+def signing_key(b, passkeys):
+    """keccak256(qx, qy) of the passkey step 13 checks this bid's signature against."""
+    a = b.get("commit_signature")
+    if not isinstance(a, dict): return None
+    keys = {(p.get("key_id") or "").lower(): p for p in passkeys if isinstance(p, dict) and p.get("key_id")}
+    keys.update({p.get("id"): p for p in passkeys if isinstance(p, dict) and p.get("id")})
+    p = keys.get((a.get("key_id") or "").lower()) or keys.get(b.get("passkey_id"))
+    try: return k256(word(p["public_key_x"]) + word(p["public_key_y"])).lower()
+    except (KeyError, TypeError, ValueError, AttributeError): return None
+
+
+def lifecycle_check(url, procure, t, bids, events, span, from_block=None, end_block=None, passkeys=()):
     """Compares the tender's on-chain commit/reveal/award events with the package."""
     tid = t.get("contract_tender_id")
     # The verifier asked for an on-chain check, so a package that claims no
@@ -173,7 +196,7 @@ def lifecycle_check(url, procure, t, bids, events, span, from_block=None, end_bl
     pkg_txs = {(e.get("tx_hash") or "").lower() for e in events}
     pkg_txs |= {(b.get("commit_tx_hash") or "").lower() for b in bids}
     pkg_txs |= {(t.get(k) or "").lower() for k in ("create_tx_hash", "award_tx_hash")}
-    probs, last_commit, last_commit_tx = [], {}, {}
+    probs, last_commit, last_commit_tx, last_key = [], {}, {}, {}
     # create-tender-onchain registers keccak256(tender UUID) as the externalId.
     if created["topics"][2].lower() != k256(str(t.get("id") or "").encode()).lower():
         probs.append(f"on-chain tender {tid} was created for another tender (externalId is not keccak256 of tender.json id)")
@@ -188,6 +211,7 @@ def lifecycle_check(url, procure, t, bids, events, span, from_block=None, end_bl
         if topic == T_COMMITTED:
             last_commit[vid] = "0x" + data[:64]
             last_commit_tx[vid] = tx
+            last_key[vid] = "0x" + data[64:128] if len(data) >= 128 else None
         elif topic == T_REVEALED:
             amt = int(data[:64], 16)
             if not any(b.get("revealed_bid_minor") is not None and int(b["revealed_bid_minor"]) == amt for b in vb):
@@ -201,9 +225,18 @@ def lifecycle_check(url, procure, t, bids, events, span, from_block=None, end_bl
                 probs.append("tender.json award_tx_hash is not the TenderAwarded transaction")
             if t.get("winning_vendor_id") and vendor_id(t["winning_vendor_id"]) != vid:
                 probs.append("on-chain award differs from tender.json winning_vendor_id")
+    zero = "0x" + "00" * 32
     for vid, ch in last_commit.items():
-        if not any((b.get("commit_hash") or "").lower() == ch.lower() for b in by_vendor.get(vid, [])):
-            probs.append(f"on-chain commitment {ch[:12]}… by vendor {vid[-32:]} missing from bids.json")
+        match = [b for b in by_vendor.get(vid, []) if (b.get("commit_hash") or "").lower() == ch.lower()]
+        if not match:
+            probs.append(f"on-chain commitment {ch[:12]}… by vendor {vid[-32:]} missing from bids.json"); continue
+        # BidCommitted records the passkey the contract accepted for this
+        # commitment; the package's signature must use that same key.
+        key = (last_key.get(vid) or "").lower()
+        if key and key != zero:
+            used = signing_key(match[0], passkeys)
+            if used is None: probs.append(f"on-chain commitment {ch[:12]}… by vendor {vid[-32:]} was accepted under passkey {key[:12]}…, but bids.json carries no verifiable signature for it")
+            elif used != key: probs.append(f"vendor {vid[-32:]}'s commitment is signed with passkey {used[:12]}…, but the contract accepted it under {key[:12]}…")
     for b in bids:
         vid = vendor_id(b["vendor_id"]) if b.get("vendor_id") else None
         if b.get("commit_tx_hash") and vid in last_commit_tx and (b.get("commit_hash") or "").lower() == last_commit[vid].lower() and b["commit_tx_hash"].lower() != last_commit_tx[vid]:
@@ -213,13 +246,17 @@ def lifecycle_check(url, procure, t, bids, events, span, from_block=None, end_bl
         if b.get("commit_tx_hash") and b.get("vendor_id") and vendor_id(b["vendor_id"]) not in onchain_vendors:
             probs.append(f"bid {b.get('id')} claims an on-chain commit with no BidCommitted event")
     n = {k: sum(1 for l in logs if l["topics"][0].lower() == k) for k in (T_COMMITTED, T_REVEALED, T_AWARDED)}
-    ok_detail = f"tender {tid}: {n[T_COMMITTED]} commits, {n[T_REVEALED]} reveals, {n[T_AWARDED]} award, blocks {start}-{end}"
+    keyed = sum(1 for k in last_key.values() if k and k.lower() != zero)
+    ok_detail = f"tender {tid}: {n[T_COMMITTED]} commits ({keyed} with passkey IDs matching the package), {n[T_REVEALED]} reveals, {n[T_AWARDED]} award, blocks {start}-{end}"
     return (not probs), "; ".join(probs) or ok_detail
 
 
-def passkey_check(bids, passkeys, chain_id, procure, tid):
-    """Re-verifies every bid's commit_signature. Unsigned bids are counted, not
-    failed: generated scenario tenders commit without a passkey."""
+def passkey_check(bids, passkeys, chain_id, procure, tid, onchain=False):
+    """Re-verifies every bid's commit_signature. Unsigned commitments are
+    counted, not failed, for simulated and local tenders, which need no
+    passkey. On an on-chain tender the second contract version accepts no
+    unsigned commitment, so a mix fails and an all-unsigned package is not_run:
+    whether its contract required signatures is checked in step 12."""
     keys = {(p.get("key_id") or "").lower(): p for p in passkeys if isinstance(p, dict)}
     keys.update({p.get("id"): p for p in passkeys if isinstance(p, dict) and p.get("id")})
     signed, unsigned, probs = 0, 0, []
@@ -244,7 +281,10 @@ def passkey_check(bids, passkeys, chain_id, procure, tid):
             why = f"malformed bid, signature or passkey ({type(e).__name__}: {e})"
         if why: probs.append(f"bid {bid}: {why}")
     note = f"; {unsigned} unsigned commitments" if unsigned else ""
-    if not signed and not probs: return NA, "no passkey-signed bids" + note
+    if onchain and unsigned:
+        if signed or probs: probs.append(f"{unsigned} commitments carry no passkey signature")
+        else: return None, f"{unsigned} commitments carry no passkey signature; whether the procurement contract required one is checked in step 12 (BidCommitted keyId)"
+    if not signed and not probs: return NA, ("no bids" if not unsigned else "no passkey-signed bids") + note
     return (not probs), ("; ".join(probs) or f"{signed} passkey assertions verify") + note
 
 
@@ -348,7 +388,9 @@ def verify(zip_bytes, rpc_url=None, chain_id=None, contract=None, tx=None, tende
     if tender and m.get("tender_id") != tender: probs.append("manifest tender_id differs from claimed tender")
     if version is not None and m.get("package_version") != version: probs.append("manifest version differs from claim")
     if chain_id is not None and cc.get("chain_id") not in (None, chain_id): probs.append(f"chain_context.json chain {cc.get('chain_id')} != expected {chain_id}")
-    rec(8, "identity_consistent", not probs, "; ".join(probs) or f"tender {m.get('tender_id')} v{m.get('package_version')}" + (f" on {cc.get('chain_name')} ({cc.get('chain_id')})" if cc else ""))
+    unset = [f for f, x in (("--tender", tender), ("--version", version), ("--chain-id", chain_id)) if x is None]
+    rec(8, "identity_consistent", not probs, "; ".join(probs) or f"tender {m.get('tender_id')} v{m.get('package_version')}" + (f" on {cc.get('chain_name')} ({cc.get('chain_id')})" if cc else "")
+        + (f"; expected {', '.join(unset)} not supplied, so identity is the package's own claim" if unset else ""))
 
     # Contracts named by the package are hints only: a supplier could name its
     # own contract, so the on-chain steps need addresses the verifier supplies.
@@ -365,7 +407,9 @@ def verify(zip_bytes, rpc_url=None, chain_id=None, contract=None, tx=None, tende
 
     if rpc_url and procure:
         try:
-            ok, detail = lifecycle_check(rpc_url, procure.lower(), t, bids, events, log_span, from_block, anchor_block)
+            ok, detail = lifecycle_check(rpc_url, procure.lower(), t, bids, events, log_span, from_block, anchor_block, passkeys)
+        except RPCUnavailable as e:
+            ok, detail = None, f"RPC unavailable, not evidence of tampering ({e})"
         except Exception as e:
             ok, detail = False, f"error: {e}"
         rec(12, "onchain_lifecycle_matches", ok, detail)
@@ -388,7 +432,7 @@ def verify(zip_bytes, rpc_url=None, chain_id=None, contract=None, tx=None, tende
     elif domain_chain is None or not domain_procure:
         rec(13, "passkey_assertions_valid", None, "chain ID or procurement contract unknown")
     else:
-        ok, detail = passkey_check(bids, passkeys, int(domain_chain), domain_procure, t["contract_tender_id"])
+        ok, detail = passkey_check(bids, passkeys, int(domain_chain), domain_procure, t["contract_tender_id"], onchain=True)
         rec(13, "passkey_assertions_valid", ok, detail + ("" if procure else " (domain contract from chain_context.json)"))
     return digest, res
 
@@ -397,6 +441,10 @@ def anchor_steps(rec, rpc_url, chain_id, contract, tx, digest, m):
     try:
         cid = int(rpc(rpc_url, "eth_chainId", []), 16)
         rcpt = rpc(rpc_url, "eth_getTransactionReceipt", [tx])
+    except RPCUnavailable as e:
+        why = f"RPC unavailable, not evidence of tampering ({e})"
+        for s, n in [(9, "anchor_tx_valid"), (10, "anchor_event_matches"), (11, "anchor_state_current")]: rec(s, n, None, why)
+        return None
     except Exception as e:
         rec(9, "anchor_tx_valid", False, f"RPC error: {e}"); return None
     probs = []
@@ -424,8 +472,13 @@ def anchor_steps(rec, rpc_url, chain_id, contract, tx, digest, m):
     if kind != "v2":
         rec(11, "anchor_state_current", NA if found else None, "v1 anchor keeps no state" if found else "no matching anchor event"); return blk if found else None
     data = SEL_ANCHORS + tref[2:] + ver.to_bytes(32, "big").hex()
-    stored = rpc(rpc_url, "eth_call", [{"to": contract, "data": data}, "latest"]).lower()
-    latest = int(rpc(rpc_url, "eth_call", [{"to": contract, "data": SEL_LATEST + tref[2:]}, "latest"]), 16)
+    try:
+        stored = rpc(rpc_url, "eth_call", [{"to": contract, "data": data}, "latest"]).lower()
+        latest = int(rpc(rpc_url, "eth_call", [{"to": contract, "data": SEL_LATEST + tref[2:]}, "latest"]), 16)
+    except RPCUnavailable as e:
+        rec(11, "anchor_state_current", None, f"RPC unavailable, not evidence of tampering ({e})"); return blk if found else None
+    except (AttributeError, ValueError) as e:
+        rec(11, "anchor_state_current", False, f"anchor contract returned no readable state ({e})"); return blk if found else None
     ok = stored == digest
     rec(11, "anchor_state_current", ok, (f"contract maps v{ver} to this digest; latest version v{latest}" + (" (superseded)" if latest > ver else "")) if ok else "contract maps this tender/version to a different digest")
     return blk if found else None

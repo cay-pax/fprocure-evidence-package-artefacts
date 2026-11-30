@@ -240,20 +240,35 @@ class VerifierTest(unittest.TestCase):
         def obj(files, content, manifest, extra): content["bids.json"] = stable({"id": "b1"})
         self.assertEqual(status(package(obj), "identity_consistent"), "failed")
 
-    def test_unsigned_scenario_commitment_is_counted_not_failed(self):
+    def test_mixed_signed_and_unsigned_onchain_commitments_fail(self):
         def add_unsigned(files, content, manifest, extra):
             b = dict(files["bids.json"][0], id="b2"); del b["commit_signature"]
             content["bids.json"] = [files["bids.json"][0], b]
-        res = v.verify(package(add_unsigned))[1]
-        step = next(r for r in res if r["check"] == "passkey_assertions_valid")
-        self.assertEqual(step["status"], "passed")
-        self.assertIn("1 unsigned commitments", step["detail"])
+        step = next(r for r in v.verify(package(add_unsigned))[1] if r["check"] == "passkey_assertions_valid")
+        self.assertEqual(step["status"], "failed")
+        self.assertIn("1 commitments carry no passkey signature", step["detail"])
 
-    def test_all_unsigned_is_not_applicable_not_passed(self):
+    def test_all_unsigned_onchain_is_not_run_not_applicable(self):
         def unsign(files, content, manifest, extra):
             b = dict(files["bids.json"][0]); del b["commit_signature"]
             content["bids.json"] = [b]
-        self.assertEqual(status(package(unsign), "passkey_assertions_valid"), "not_applicable")
+        res = v.verify(package(unsign))[1]
+        self.assertEqual(next(r["status"] for r in res if r["check"] == "passkey_assertions_valid"), "not_run")
+        self.assertEqual(v.overall(res), "incomplete")
+
+    def test_unsigned_offchain_commitment_is_counted_not_failed(self):
+        def add_unsigned(files, content, manifest, extra):
+            b = dict(files["bids.json"][0], id="b2"); del b["commit_signature"]
+            content["bids.json"] = [files["bids.json"][0], b]
+        step = next(r for r in v.verify(package(add_unsigned, offchain=True))[1] if r["check"] == "passkey_assertions_valid")
+        self.assertEqual(step["status"], "passed")
+        self.assertIn("1 unsigned commitments", step["detail"])
+
+    def test_all_unsigned_offchain_is_not_applicable_not_passed(self):
+        def unsign(files, content, manifest, extra):
+            b = dict(files["bids.json"][0]); del b["commit_signature"]
+            content["bids.json"] = [b]
+        self.assertEqual(status(package(unsign, offchain=True), "passkey_assertions_valid"), "not_applicable")
 
     def test_no_bids_and_no_commits_is_not_applicable(self):
         def empty(files, content, manifest, extra): content["bids.json"] = []
@@ -315,6 +330,91 @@ class VerifierTest(unittest.TestCase):
         def junk(files, content, manifest, extra): content["bids.json"] = [files["bids.json"][0], "x"]
         zb = package(junk)
         self.assertEqual(status(zb, "identity_consistent"), "failed")
+
+    # --- RPC failures and the on-chain passkey ID (step 12) ---
+
+    def lifecycle_fixture(self, key_id_onchain, signed=True, key_id_sig=None):
+        key = ec.generate_private_key(ec.SECP256R1()); pub = key.public_key().public_numbers()
+        qx, qy = "0x%064x" % pub.x, "0x%064x" % pub.y
+        kid = v.k256(v.word(qx) + v.word(qy))
+        ctx = "0x" + "11" * 32
+        bid = {"id": "b1", "vendor_id": VENDOR, "commit_hash": COMMIT, "commit_tx_hash": ctx}
+        if signed: bid["commit_signature"] = {"key_id": key_id_sig or kid}
+        tid_topic = "0x" + v.word(TID).hex()
+        onchain = kid if key_id_onchain == "same" else key_id_onchain
+        logs = [{"topics": [v.T_CREATED, tid_topic, v.k256(TENDER.encode())], "transactionHash": "0x" + "22" * 32, "data": "0x"},
+                {"topics": [v.T_COMMITTED, tid_topic, v.vendor_id(VENDOR)], "transactionHash": ctx, "data": "0x" + COMMIT[2:] + onchain[2:]}]
+        answers = {"eth_getTransactionReceipt": {"blockNumber": "0x10"}, "eth_blockNumber": "0x20", "eth_getLogs": logs}
+        passkeys = [{"id": "p1", "vendor_id": VENDOR, "key_id": kid, "public_key_x": qx, "public_key_y": qy}]
+        return {"id": TENDER, "contract_tender_id": TID}, [bid], passkeys, answers
+
+    def run_lifecycle(self, t, bids, passkeys, answers):
+        orig, sent = v.rpc, set()
+        def fake(url, method, params):
+            if method == "eth_getLogs":
+                if method in sent: return []
+                sent.add(method)
+            return answers[method]
+        v.rpc = fake
+        try: return v.lifecycle_check("http://rpc", PROCURE.lower(), t, bids, [], 30, passkeys=passkeys)
+        finally: v.rpc = orig
+
+    def test_lifecycle_passes_when_onchain_key_id_matches_signing_key(self):
+        ok, detail = self.run_lifecycle(*self.lifecycle_fixture("same"))
+        self.assertTrue(ok, detail)
+        self.assertIn("1 with passkey IDs matching", detail)
+
+    def test_lifecycle_fails_when_onchain_key_id_differs(self):
+        ok, detail = self.run_lifecycle(*self.lifecycle_fixture("0x" + "cd" * 32))
+        self.assertFalse(ok)
+        self.assertIn("contract accepted it under", detail)
+
+    def test_lifecycle_fails_when_required_signature_is_missing(self):
+        ok, detail = self.run_lifecycle(*self.lifecycle_fixture("same", signed=False))
+        self.assertFalse(ok)
+        self.assertIn("no verifiable signature", detail)
+
+    def test_rpc_transport_errors_become_rpc_unavailable(self):
+        import urllib.error
+        orig = v.urllib.request.urlopen
+        for err in (urllib.error.HTTPError("http://rpc", 429, "Too Many Requests", {}, None), urllib.error.URLError("down"), TimeoutError("timed out")):
+            def boom(*a, err=err, **k): raise err
+            v.urllib.request.urlopen = boom
+            try:
+                with self.assertRaises(v.RPCUnavailable): v.rpc("http://rpc", "eth_chainId", [])
+            finally: v.urllib.request.urlopen = orig
+
+    def test_rpc_failure_is_incomplete_not_failed(self):
+        orig = v.rpc
+        def down(url, method, params): raise v.RPCUnavailable(f"{method}: HTTP Error 429")
+        v.rpc = down
+        def with_tx(files, content, manifest, extra): content["bids.json"] = [dict(files["bids.json"][0], commit_tx_hash="0x" + "11" * 32)]
+        try: res = v.verify(package(with_tx), "http://rpc", CHAIN, "0x" + "aa" * 20, "0x" + "33" * 32, procure=PROCURE)[1]
+        finally: v.rpc = orig
+        st = {r["step"]: r["status"] for r in res}
+        self.assertEqual([st[s] for s in (9, 10, 11, 12)], ["not_run"] * 4, res)
+        self.assertEqual(v.overall(res), "incomplete")
+
+    def test_anchor_state_rpc_failure_is_not_run(self):
+        digest = "0x" + "44" * 32
+        tref = v.k256(TENDER.encode())
+        rcpt = {"status": "0x1", "to": "0x" + "aa" * 20, "blockNumber": "0x10",
+                "logs": [{"address": "0x" + "aa" * 20, "topics": [v.TOPIC_V2, tref, "0x" + v.word(1).hex(), digest]}]}
+        orig = v.rpc
+        def fake(url, method, params):
+            if method == "eth_call": raise v.RPCUnavailable("eth_call: timed out")
+            return {"eth_chainId": hex(CHAIN), "eth_getTransactionReceipt": rcpt}[method]
+        v.rpc, res = fake, []
+        rec = lambda s, n, ok, d="": res.append({"step": s, "status": v.STATUS[ok], "detail": d}) or ok
+        try: v.anchor_steps(rec, "http://rpc", CHAIN, "0x" + "aa" * 20, "0x" + "33" * 32, digest, {"tender_id": TENDER, "package_version": 1})
+        finally: v.rpc = orig
+        self.assertEqual([r["status"] for r in res], ["passed", "passed", "not_run"], res)
+
+    def test_identity_notes_missing_expectations(self):
+        detail = next(r["detail"] for r in v.verify(package())[1] if r["check"] == "identity_consistent")
+        self.assertIn("--tender, --version, --chain-id not supplied", detail)
+        detail = next(r["detail"] for r in v.verify(package(), chain_id=CHAIN, tender=TENDER, version=1)[1] if r["check"] == "identity_consistent")
+        self.assertNotIn("not supplied", detail)
 
 if __name__ == "__main__":
     unittest.main()
