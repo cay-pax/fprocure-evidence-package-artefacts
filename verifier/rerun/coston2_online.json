@@ -1,0 +1,441 @@
+{
+ "coston2-live/S01.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S02.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S03.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S04.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S05.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S06.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S07.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S08.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S09.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S10_v1.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S10_v2.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S11.zip": {
+  "result": "failed",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "failed",
+   "13": "passed"
+  },
+  "failed_detail": {
+   "12": "tx 0xfbb986e67e\u2026 (reveal) not in package; on-chain reveal of 7000000 by vendor 5e9be2d62b834e9ebeaa94761657c392 missing from bids.json"
+  }
+ },
+ "coston2-live/S12.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S13.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "not_applicable"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S14.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S15.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S16.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S17a.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S17b.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S17c.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S18a.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S18b.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ },
+ "coston2-live/S19.zip": {
+  "result": "verified",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "passed",
+   "10": "passed",
+   "11": "passed",
+   "12": "passed",
+   "13": "passed"
+  },
+  "failed_detail": {}
+ }
+}
