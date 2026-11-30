@@ -40,7 +40,7 @@ e.g. no passkey-signed bids, or step 11 for an event-only anchor) or not_run
   incomplete  nothing failed, but at least one step did not run   exit 2
 Only "verified" is a full independent verification.
 """
-import argparse, base64, hashlib, io, json, os, sys, urllib.error, urllib.request, zipfile
+import argparse, base64, hashlib, http.client, io, json, os, sys, urllib.error, urllib.request, zipfile
 from Crypto.Hash import keccak
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
@@ -89,7 +89,7 @@ def rpc(url, method, params):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             out = json.loads(r.read())
-    except (urllib.error.URLError, OSError, ValueError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as e:
         raise RPCUnavailable(f"{method}: {e}") from e
     if not isinstance(out, dict) or "result" not in out:
         raise RPCUnavailable(f"{method}: {out.get('error') if isinstance(out, dict) else out}")
@@ -438,11 +438,17 @@ def verify(zip_bytes, rpc_url=None, chain_id=None, contract=None, tx=None, tende
 
 
 def anchor_steps(rec, rpc_url, chain_id, contract, tx, digest, m):
+    cid = None
     try:
         cid = int(rpc(rpc_url, "eth_chainId", []), 16)
         rcpt = rpc(rpc_url, "eth_getTransactionReceipt", [tx])
     except RPCUnavailable as e:
         why = f"RPC unavailable, not evidence of tampering ({e})"
+        if cid is not None and chain_id is not None and cid != chain_id:
+            # The endpoint is on the wrong chain whatever the receipt says.
+            rec(9, "anchor_tx_valid", False, f"chain {cid} != expected {chain_id}")
+            rec(10, "anchor_event_matches", False, "no valid anchor transaction"); rec(11, "anchor_state_current", None, "no valid anchor transaction")
+            return None
         for s, n in [(9, "anchor_tx_valid"), (10, "anchor_event_matches"), (11, "anchor_state_current")]: rec(s, n, None, why)
         return None
     except Exception as e:
@@ -474,12 +480,19 @@ def anchor_steps(rec, rpc_url, chain_id, contract, tx, digest, m):
     data = SEL_ANCHORS + tref[2:] + ver.to_bytes(32, "big").hex()
     try:
         stored = rpc(rpc_url, "eth_call", [{"to": contract, "data": data}, "latest"]).lower()
-        latest = int(rpc(rpc_url, "eth_call", [{"to": contract, "data": SEL_LATEST + tref[2:]}, "latest"]), 16)
     except RPCUnavailable as e:
         rec(11, "anchor_state_current", None, f"RPC unavailable, not evidence of tampering ({e})"); return blk if found else None
-    except (AttributeError, ValueError) as e:
+    except AttributeError as e:
         rec(11, "anchor_state_current", False, f"anchor contract returned no readable state ({e})"); return blk if found else None
-    ok = stored == digest
+    if stored != digest:
+        rec(11, "anchor_state_current", False, "contract maps this tender/version to a different digest"); return blk if found else None
+    try:
+        latest = int(rpc(rpc_url, "eth_call", [{"to": contract, "data": SEL_LATEST + tref[2:]}, "latest"]), 16)
+    except RPCUnavailable as e:
+        rec(11, "anchor_state_current", None, f"contract maps v{ver} to this digest; latest version unknown: RPC unavailable ({e})"); return blk if found else None
+    except (AttributeError, ValueError) as e:
+        rec(11, "anchor_state_current", False, f"anchor contract returned no readable latest version ({e})"); return blk if found else None
+    ok = True
     rec(11, "anchor_state_current", ok, (f"contract maps v{ver} to this digest; latest version v{latest}" + (" (superseded)" if latest > ver else "")) if ok else "contract maps this tender/version to a different digest")
     return blk if found else None
 

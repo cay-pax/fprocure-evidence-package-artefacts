@@ -410,6 +410,40 @@ class VerifierTest(unittest.TestCase):
         finally: v.rpc = orig
         self.assertEqual([r["status"] for r in res], ["passed", "passed", "not_run"], res)
 
+    def test_truncated_rpc_body_is_rpc_unavailable(self):
+        import http.client
+        orig = v.urllib.request.urlopen
+        def boom(*a, **k): raise http.client.IncompleteRead(b"{")
+        v.urllib.request.urlopen = boom
+        try:
+            with self.assertRaises(v.RPCUnavailable): v.rpc("http://rpc", "eth_call", [])
+        finally: v.urllib.request.urlopen = orig
+
+    def anchor_run(self, fake, digest):
+        orig, res = v.rpc, []
+        rec = lambda s, n, ok, d="": res.append({"step": s, "status": v.STATUS[ok], "detail": d}) or ok
+        v.rpc = fake
+        try: v.anchor_steps(rec, "http://rpc", CHAIN, "0x" + "aa" * 20, "0x" + "33" * 32, digest, {"tender_id": TENDER, "package_version": 1})
+        finally: v.rpc = orig
+        return [r["status"] for r in res]
+
+    def test_wrong_chain_fails_even_if_receipt_request_fails(self):
+        def fake(url, method, params):
+            if method == "eth_chainId": return hex(CHAIN + 1)
+            raise v.RPCUnavailable("eth_getTransactionReceipt: timed out")
+        self.assertEqual(self.anchor_run(fake, "0x" + "44" * 32), ["failed", "failed", "not_run"])
+
+    def test_stored_digest_mismatch_fails_even_if_latest_request_fails(self):
+        digest, tref = "0x" + "44" * 32, v.k256(TENDER.encode())
+        rcpt = {"status": "0x1", "to": "0x" + "aa" * 20, "blockNumber": "0x10",
+                "logs": [{"address": "0x" + "aa" * 20, "topics": [v.TOPIC_V2, tref, "0x" + v.word(1).hex(), digest]}]}
+        def fake(url, method, params):
+            if method == "eth_call":
+                if params[0]["data"].startswith(v.SEL_LATEST): raise v.RPCUnavailable("eth_call: HTTP Error 429")
+                return "0x" + "55" * 32
+            return {"eth_chainId": hex(CHAIN), "eth_getTransactionReceipt": rcpt}[method]
+        self.assertEqual(self.anchor_run(fake, digest), ["passed", "passed", "failed"])
+
     def test_identity_notes_missing_expectations(self):
         detail = next(r["detail"] for r in v.verify(package())[1] if r["check"] == "identity_consistent")
         self.assertIn("--tender, --version, --chain-id not supplied", detail)

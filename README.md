@@ -44,7 +44,7 @@ Section numbers refer to the submitted manuscript.
 ```bash
 cd verifier
 pip install -r requirements.txt
-python -m unittest test_verify_tep          # 50 offline tests
+python -m unittest test_verify_tep          # 53 offline tests
 python verify_tep.py ../round2/packages/S03.zip
 ```
 
