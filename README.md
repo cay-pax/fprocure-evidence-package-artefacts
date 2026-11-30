@@ -20,11 +20,11 @@ All tenders, vendors and amounts are synthetic. Rounds 1 and 2 were anchored on 
 ```bash
 cd verifier
 pip install -r requirements.txt
-python -m unittest test_verify_tep          # 37 offline tests
+python -m unittest test_verify_tep          # 41 offline tests
 python verify_tep.py ../round2/packages/S03.zip
 ```
 
-Without `--rpc`, steps 1–8 and 13 run from the archive alone and steps 9–12 are reported as skipped. Skipped steps do not fail the overall result, so treat a skipped step as not verified: a full verification must confirm that steps 9–13 ran. Each package's SHA-256 should equal `package_hash` in its `.anchor.json`.
+Without `--rpc`, steps 1–8 and 13 run from the archive alone, steps 9–12 are reported as `not_run` and the overall result is `INCOMPLETE` (exit code 2). Only `VERIFIED` (exit code 0) is a full verification: every step passed or was not applicable, such as step 13 for a tender with no passkey-signed bids. `FAILED` exits with 1. Releases up to v1.1.0 reported missing steps as `skipped` with an overall `PASSED`; read those results as incomplete. Each package's SHA-256 should equal `package_hash` in its `.anchor.json`.
 
 ## Full verification (on-chain steps)
 

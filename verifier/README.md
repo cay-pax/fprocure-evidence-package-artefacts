@@ -9,7 +9,9 @@ python verify_tep.py package.zip --rpc <RPC URL> --chain-id <id> --tx <anchor tx
   --contract <anchor contract> --procure-contract <procurement contract>
 ```
 
-Take both contract addresses from a source other than the package, such as the operator's published deployment record. `chain_context.json` names them, but a package supplier could name its own contracts, so the on-chain steps are skipped until you pass them.
+Take both contract addresses from a source other than the package, such as the operator's published deployment record. `chain_context.json` names them, but a package supplier could name its own contracts, so the on-chain steps are reported as `not_run` until you pass them.
+
+Each step is `passed`, `failed`, `not_applicable` or `not_run`. The overall result is `VERIFIED` (exit 0) only when every step passed or was not applicable; `FAILED` (exit 1) when any step failed; and `INCOMPLETE` (exit 2) when nothing failed but a step did not run, for example an offline run. `--json` also lists the steps not run.
 Public Flare RPCs cap `eth_getLogs` ranges; `--log-span` (default 30 blocks) splits the search.
 
 ## What it proves and what it does not

@@ -201,10 +201,10 @@ class VerifierTest(unittest.TestCase):
             content["chain_context.json"] = dict(files["chain_context.json"], chain_id="anvil")
         self.assertEqual(status(package(bad_chain), "passkey_assertions_valid"), "failed")
 
-    def test_absent_chain_id_skips_passkey_step(self):
+    def test_absent_chain_id_does_not_run_passkey_step(self):
         def no_chain(files, content, manifest, extra):
             content["chain_context.json"] = dict(files["chain_context.json"], chain_id=None)
-        self.assertEqual(status(package(no_chain), "passkey_assertions_valid"), "skipped")
+        self.assertEqual(status(package(no_chain), "passkey_assertions_valid"), "not_run")
 
     def test_bad_crc_fails_hash_step_not_raises(self):
         zb = package()
@@ -249,15 +249,47 @@ class VerifierTest(unittest.TestCase):
         self.assertEqual(step["status"], "passed")
         self.assertIn("1 unsigned commitments", step["detail"])
 
-    def test_all_unsigned_is_skipped_not_passed(self):
+    def test_all_unsigned_is_not_applicable_not_passed(self):
         def unsign(files, content, manifest, extra):
             b = dict(files["bids.json"][0]); del b["commit_signature"]
             content["bids.json"] = [b]
-        self.assertEqual(status(package(unsign), "passkey_assertions_valid"), "skipped")
+        self.assertEqual(status(package(unsign), "passkey_assertions_valid"), "not_applicable")
 
-    def test_no_bids_and_no_commits_is_skipped(self):
+    def test_no_bids_and_no_commits_is_not_applicable(self):
         def empty(files, content, manifest, extra): content["bids.json"] = []
-        self.assertEqual(status(package(empty), "passkey_assertions_valid"), "skipped")
+        self.assertEqual(status(package(empty), "passkey_assertions_valid"), "not_applicable")
+
+    def test_offline_run_is_incomplete_not_verified(self):
+        res = v.verify(package())[1]
+        self.assertEqual(v.overall(res), "incomplete")
+        self.assertEqual({r["step"] for r in res if r["status"] == "not_run"}, {9, 10, 11, 12})
+
+    def test_overall_result(self):
+        row = lambda step, st: {"step": step, "check": "c", "status": st, "detail": ""}
+        ok = [row(i, "passed") for i in range(1, 13)]
+        self.assertEqual(v.overall(ok + [row(13, "not_applicable")]), "verified")
+        self.assertEqual(v.overall(ok + [row(13, "not_run")]), "incomplete")
+        self.assertEqual(v.overall(ok), "incomplete")
+        self.assertEqual(v.overall(ok[:-1] + [row(12, "failed"), row(13, "not_run")]), "failed")
+
+    def test_unreadable_archive_lists_unreached_steps_as_not_run(self):
+        res = v.verify(b"not a zip")[1]
+        self.assertEqual(v.overall(res), "failed")
+        self.assertEqual(v.not_run_steps(res), [s for s in range(1, 14) if s not in {r["step"] for r in res}])
+        self.assertIn(13, v.not_run_steps(res))
+
+    def test_cli_offline_exit_code_is_2(self):
+        import os, subprocess, sys, tempfile
+        with tempfile.NamedTemporaryFile(suffix=".zip", delete=False) as f:
+            f.write(package())
+        try:
+            r = subprocess.run([sys.executable, v.__file__, f.name, "--json"], capture_output=True, text=True)
+        finally:
+            os.unlink(f.name)
+        self.assertEqual(r.returncode, 2)
+        out = json.loads(r.stdout)
+        self.assertEqual(out["result"], "incomplete")
+        self.assertEqual(out["not_run"], [9, 10, 11, 12])
 
     def test_assertion_missing_fields_fails_not_raises(self):
         for field in ("r", "s", "typeIndex", "challengeIndex", "clientDataJSON", "authenticatorData"):
