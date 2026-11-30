@@ -10,7 +10,11 @@ for d in dirs:
         else:
             m=json.load(open(z[:-4]+'.anchor.json'))
             for attempt in range(3):
-                dg,res=v.verify(zb,m['rpc_url'],114,m['anchor_contract_address'],m['anchor_tx_hash'],procure=m['procure_contract'])
+                try:
+                    dg,res=v.verify(zb,m['rpc_url'],114,m['anchor_contract_address'],m['anchor_tx_hash'],procure=m['procure_contract'])
+                except Exception as e:
+                    if '429' not in str(e) or attempt==2: raise
+                    time.sleep(60); continue
                 if not any('429' in r['detail'] for r in res): break
                 time.sleep(60)
         out[k]={'result':v.overall(res),'steps':{r['step']:r['status'] for r in res},'failed_detail':{r['step']:r['detail'] for r in res if r['status']=='failed'}}
