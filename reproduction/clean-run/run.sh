@@ -10,6 +10,8 @@ TX=$("$PY" -c "import json;print(json.load(open('$R/coston2-live/packages/S03.an
 { echo "git: $(git -C "$R" describe --tags --always) $(git -C "$R" rev-parse HEAD)"; uname -a; "$PY" --version
   "$PY" -m pip freeze 2>/dev/null; sha256sum "$R/coston2-live/packages/S03.zip"; } > environment.txt
 "$PY" "$V" "$R/coston2-live/packages/S03.zip" --rpc "$RPC" --chain-id 114 --tx "$TX" --contract $A --procure-contract $P \
-  --tender c8a265ff-dedb-422a-991b-143d1b6a06d1 --version 1 > S03_online.txt; echo "exit $?" >> S03_online.txt
-"$PY" "$V" "$R/coston2-live/packages/S03.zip" --json > S03_offline.json; echo "offline exit $?" >> environment.txt
+  --tender c8a265ff-dedb-422a-991b-143d1b6a06d1 --version 1 > S03_online.txt; ON=$?; echo "exit $ON" >> S03_online.txt
+"$PY" "$V" "$R/coston2-live/packages/S03.zip" --json > S03_offline.json; OFF=$?; echo "offline exit $OFF" >> environment.txt
 cat S03_online.txt
+# Expected: VERIFIED online (exit 0), INCOMPLETE offline (exit 2)
+[ "$ON" -eq 0 ] && [ "$OFF" -eq 2 ]
