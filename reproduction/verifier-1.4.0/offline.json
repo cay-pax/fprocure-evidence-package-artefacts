@@ -1,0 +1,1001 @@
+{
+ "round2/S01.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 5ccc5631-b5a1-483c-9514-3bd4f6175ac8 v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "1 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S02.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender a3e68efe-927f-47ad-94ca-ad7e0bb297c4 v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S02_v2_changed.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender a3e68efe-927f-47ad-94ca-ad7e0bb297c4 v2 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S03.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 6373774d-c9f8-4716-aa95-d09562a8d691 v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S04.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender b29cf49f-6b7c-4c06-bab9-16fcbaac6f98 v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "5 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S05.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender b1174231-7a0f-4055-8680-f80eee4e6fa1 v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S06.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 923553e5-d3bc-4073-9a0a-b15ea4de0b2e v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S07.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender b9a50c61-6ef2-43e2-ae99-fb723bf6287d v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S08.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 2117f177-d452-41c9-9049-e670dcd91a59 v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S09.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender da5f8ccf-d48c-4b51-8a17-e3dc3638118f v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S10_v1.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 52edd9c0-e025-472f-bb34-f8a7f90074a2 v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S10_v2.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 52edd9c0-e025-472f-bb34-f8a7f90074a2 v2 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S11.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 41f95a7c-761d-44c4-9c68-d85f13000fd8 v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "round2/S12.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 196462a3-dabe-4b5c-8476-e8b3cbeb4b4e v1 on anvil (31337); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S01.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender f91df509-0b9d-45df-b0f3-ba9f0f256191 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "1 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S02.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender cba8b785-34dd-4b3a-8aa3-d29efb475bac v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S03.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender c8a265ff-dedb-422a-991b-143d1b6a06d1 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S04.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 88c1ae40-6261-4f77-95b1-828dcd3655b8 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "5 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S05.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 0add1f37-6bd5-4540-b973-159851477405 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S06.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 0870abb8-1f4e-40bb-9124-733e87b3df2f v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S07.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender b54810a8-abd8-4e9c-87df-e843d7239152 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S08.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 8b393036-28bd-41a6-afd9-be8ce1bb4ad3 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S09.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 7d5914d0-2c69-4eac-a617-1125e70d49fd v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S10_v1.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 84ec0205-8e84-4bf2-b470-c4401532dd88 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S10_v2.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 84ec0205-8e84-4bf2-b470-c4401532dd88 v2 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S11.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 634ce78c-9b80-4b1f-9419-d41d84d1f3d3 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S12.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender c9a39691-9f6b-4aa0-9957-e8e286cb54b1 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S13.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "not_applicable"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 205f52c4-9e00-4231-911e-2e4d7a36eecb v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "no bids (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S14.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 57dd5f10-fbc9-45aa-bda9-b352614d05f4 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S15.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender a4617a72-0a9a-4df6-882c-86762794e985 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S16.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 4120243a-ab1c-4e9a-ab70-6e4b0b052620 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S17a.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 7de51e2c-542d-4ebc-a2cb-10c615e600fb v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S17b.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 96acd49a-a346-4441-b665-aad1e22f97d8 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S17c.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 9536ebc7-0aa0-4a5a-bd13-5a77bde00984 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S18a.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender f6d5934f-9699-48dd-9d45-e50ff6c664a8 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S18b.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender 2942fb85-c069-4a9d-b49c-13553a9c5020 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "3 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ },
+ "coston2-live/S19.zip": {
+  "result": "incomplete",
+  "steps": {
+   "1": "passed",
+   "2": "passed",
+   "3": "passed",
+   "4": "passed",
+   "5": "passed",
+   "6": "passed",
+   "7": "passed",
+   "8": "passed",
+   "9": "not_run",
+   "10": "not_run",
+   "11": "not_run",
+   "12": "not_run",
+   "13": "passed"
+  },
+  "same_as_v1.2.0": true,
+  "detail": {
+   "8": "tender c050c2db-27b1-442e-a137-85b56c9c6a47 v1 on coston2 (114); expected --tender, --version, --chain-id not supplied, so identity is the package's own claim",
+   "9": "no anchor reference supplied",
+   "10": "no anchor reference supplied",
+   "11": "no anchor reference supplied",
+   "12": "no RPC supplied",
+   "13": "2 passkey assertions verify (domain contract from chain_context.json)"
+  }
+ }
+}
